@@ -23,7 +23,7 @@ consisting of the game data. This data contains information about the game's
 state, players and their actions, your own state(including your cards), and
 your betting options.
 
-```json
+```javascript
 { community: [ 'Kh', '7c', '2c' ],
   state: 'flop',
   round: 1,
