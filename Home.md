@@ -10,24 +10,27 @@ getting added to the pot. You can think about it as throwing new chips into the 
 ```javascript
 exports.play = function(game) {
   if(game.state !== "complete") {
-    if(game.betting.minToCall){
-      return game.betting.minToCall - game.me.wagered;
+    if(game.betting.call){
+      return game.betting.call - game.me.wagered;
     } else { return 0 }
   }
 };
 ```
-### Game data
 
-Looking at the function call, you should expect to be passed an argument
-consisting of the game data. This data contains information about the game's
-state, players and their actions, your own state(including your cards), and
+### Game object
+
+You should expect to be passed a game object which contains all the relevant information
+you need to make a decision, such as the game's
+state('flop','river', etc.), players and their actions, your own information (including your cards), and
 your betting options.
+
+Here's an example of a game object after the flop.
 
 ```javascript
 { community: [ 'Kh', '7c', '2c' ],
   state: 'flop',
   round: 1,
-  betting: { minToCall: 10, minToRaise: 20, canRaise: true },
+  betting: { call: 10, raise: 20, canRaise: true },
   me: 
    { name: 'Me',
      blind: 5,
@@ -66,10 +69,40 @@ your betting options.
 
 ### Betting
 
-A bet of 0 will result in a fold or check depending on the game situation. A bet of
-less than 0 will force a fold.
+Your `play` function should simply return a integer of the amount to wish to bet.
 
+This bet is in ADDITION to the amount you've already wagered. This can be though of as
+tossing more money into the pot.
 
+For example, lets say you've wagered $10 so far, and are presented with the following betting state.
+
+```javascript
+{ community: [ 'Kh', '7c', '2c' ],
+  state: 'flop',
+  round: 1,
+  betting: { call: 10, raise: 20, canRaise: true },
+  me:
+   { name: 'Me',
+     blind: 5,
+     ante: 0,
+     wagered: 10,
+     state: 'active',
+     chips: 990,
+     actions: { 'pre-flop': [ { type: 'call', bet: 5 } ] },
+     cards: [ '6s', 'Qh' ],
+     position: 0,
+  // Concatinated for brevity
+```
+
+A bet of 0 will result in a fold, because you need to bet 10 in order to stay in the game.
+
+A bet of 10 will result in a call.
+
+You can also bet 20 or more in order to raise. If you've already raised and there have been
+no subsequent raises, you won't be able to raise again and the `canRaise` flag will be set
+to `false`
+
+[What happens if I return back an invalid amount?](BettingErrors)
 
 ### Basic format
 
