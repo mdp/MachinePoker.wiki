@@ -8,11 +8,10 @@ Example: At it's simplest, a bot should return a bet. Bets are essentially what'
 getting added to the pot. You can think about it as throwing new chips into the pot.
 
 ```javascript
+// I just call everything!
 exports.play = function(game) {
   if(game.state !== "complete") {
-    if(game.betting.call){
-      return game.betting.call - game.me.wagered;
-    } else { return 0 }
+    return game.betting.call;
   }
 };
 ```
