@@ -29,7 +29,7 @@ Here's an example of a game object after the flop.
 ```javascript
 { community: [ 'Kh', '7c', '2c' ],
   state: 'flop',
-  round: 1,
+  hand: 1,
   betting: { call: 10, raise: 20, canRaise: true },
   me: 
    { name: 'Me',
@@ -71,7 +71,7 @@ Here's an example of a game object after the flop.
 
 Your `play` function should simply return a integer of the amount to wish to bet.
 
-This bet is in ADDITION to the amount you've already wagered. This can be though of as
+This bet is in ADDITION to the amount you've already wagered. This can be thought of as
 tossing more money into the pot.
 
 For example, lets say you've wagered $10 so far, and are presented with the following betting state.
@@ -79,7 +79,7 @@ For example, lets say you've wagered $10 so far, and are presented with the foll
 ```javascript
 { community: [ 'Kh', '7c', '2c' ],
   state: 'flop',
-  round: 1,
+  hand: 1,
   betting: { call: 10, raise: 20, canRaise: true },
   me:
    { name: 'Me',
@@ -94,15 +94,15 @@ For example, lets say you've wagered $10 so far, and are presented with the foll
   // Concatinated for brevity
 ```
 
-A bet of 0 will result in a fold, because you need to bet 10 in order to stay in the game.
+- A bet of 0 will result in a fold, because you need to bet 10 in order to stay in the game.
 
-A bet of 10 will result in a call.
+- A bet of 10 will result in a call.
 
-You can also bet 20 or more in order to raise. If you've already raised and there have been
+- You can also bet 20 or more in order to raise. If you've already raised and there have been
 no subsequent raises, you won't be able to raise again and the `canRaise` flag will be set
 to `false`
 
-[What happens if I return back an invalid amount?](BettingErrors)
+[[What happens if I return back an invalid amount?|BettingErrors]]
 
 ### Basic format
 
