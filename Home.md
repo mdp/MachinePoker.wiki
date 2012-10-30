@@ -90,7 +90,7 @@ For example, lets say you've wagered $10 so far, and are presented with the foll
      actions: { 'pre-flop': [ { type: 'call', bet: 5 } ] },
      cards: [ '6s', 'Qh' ],
      position: 0,
-  // Concatinated for brevity
+  // Concatenated for brevity
 ```
 
 - A bet of 0 will result in a fold, because you need to bet 10 in order to stay in the game.
