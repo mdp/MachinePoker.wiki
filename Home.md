@@ -19,9 +19,12 @@ exports.play = function(game) {
 ### Game object
 
 You should expect to be passed a game object which contains all the relevant information
-you need to make a decision, such as the game's
-state('flop','river', etc.), players and their actions, your own information (including your cards), and
-your betting options.
+you need to make a decision, including:
+
+- game state ('pre-flop','flop', 'river', 'turn')
+- players and their actions
+- your own information (including your cards)
+- betting options available
 
 Here's an example of a game object after the flop.
 
@@ -29,7 +32,7 @@ Here's an example of a game object after the flop.
 { community: [ 'Kh', '7c', '2c' ],
   state: 'flop',
   hand: 1,
-  betting: { call: 10, raise: 20, canRaise: true },
+  betting: { call: 0, raise: 10, canRaise: true },
   me: 
    { name: 'Me',
      blind: 5,
@@ -68,10 +71,7 @@ Here's an example of a game object after the flop.
 
 ### Betting
 
-Your `play` function should simply return a integer of the amount to wish to bet.
-
-This bet is in ADDITION to the amount you've already wagered. This can be thought of as
-tossing more money into the pot.
+Your `play` function should simply return a integer of the amount to wish to bet. This bet is in ADDITION to the amount you've already wagered.
 
 For example, lets say you've wagered $10 so far, and are presented with the following betting state.
 
@@ -94,9 +94,7 @@ For example, lets say you've wagered $10 so far, and are presented with the foll
 ```
 
 - A bet of 0 will result in a fold, because you need to bet 10 in order to stay in the game.
-
 - A bet of 10 will result in a call.
-
 - You can also bet 20 or more in order to raise. If you've already raised and there have been
 no subsequent raises, you won't be able to raise again and the `canRaise` flag will be set
 to `false`
