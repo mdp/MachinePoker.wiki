@@ -1,7 +1,5 @@
-## Betting Errors
-
 In the course of the game, it's possible your bot will bet an invalid amount.
-The following log will be applied to bad bets.
+The following logic will be applied to bad bets.
 
 ### Betting a floating point(number with a decimal)
 
