@@ -4,7 +4,7 @@
 
 Bots are written in CommonJS, and simple need to export a 'play' function
 
-Example: At it's simplest, a bot should return a bet. Bets are essentially what's
+Example: At it's simplest, a bot should return an integer as your bet. Bets are essentially what's
 getting added to the pot. You can think about it as throwing new chips into the pot.
 
 ```javascript
