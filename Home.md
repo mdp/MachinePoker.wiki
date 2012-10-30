@@ -99,15 +99,55 @@ For example, lets say you've wagered $10 so far, and are presented with the foll
 no subsequent raises, you won't be able to raise again and the `canRaise` flag will be set
 to `false`
 
-[[What happens if I return back an invalid amount?|BettingErrors]]
-
-### Basic format
+[[What happens if I return an invalid amount?|BettingErrors]]
 
 ### Your brain
 
-## Game data
+Your program won't hold any state. Any variables you set will be lost after it's run. In order to let you save information between betting, we're giving you a brain. You brain can store up to 4k (4096) of data, and will be handed back to you with every betting round.
 
-### During gameplay
+You can find your brain under `me.brain` on the game object. Any property you create on the brain will automatically be saved.
 
-### Settled game data
+Example brain usage:
 
+```javascript
+exports.play = function(game) {
+  if(!game.me.totalBets){game.me.totalBets = 0}
+  if(game.state !== "complete") {
+    var bet = game.betting.call;
+    // This would be a total of every bet made
+    // throughout all the hands played
+    game.me.brain.totalBets += bet;
+    return bet;
+  }
+};
+```
+
+Brain size is measured using `JSON.stringify(brain).length`
+If you exceed 4096, your brain will be reset to `{}` and you'll forget everything!
+
+### What happens when the game ends?
+
+When a game finishes your play function will be called with a game object in the 'complete' state.
+
+This allows you to evaluate your competitors actions and win data for future use (storing your learnings in your brain)
+
+[[Here's and example of a completed game object|examples/CompletedGameObject]]
+
+### Limitations
+
+#### Timeouts
+
+You bot must respond in 2000ms when the 'play' function is called. Otherwise it will be stopped and a bet of 0 will be entered.
+
+More data about the contest hardware is forthcoming.
+
+#### Size Limits
+Bots are limited to a size of 16k (16384) or less. You can certainly use a javascript packer to help meet this requirement. It will be measured including the CommonJS wrapper.
+
+On unix based systems you can find your bots byte size using
+
+    wc -c bot.js
+
+#### Javascript limitations
+
+Running in the NodeJS VM means your Javascript bot will be more limited than normal. Most importantly you won't have control of the event loop. This means your bot must run to completion at each hand; you won't have access to setTimeout, setInterval to continue the program after you've made a bet.
