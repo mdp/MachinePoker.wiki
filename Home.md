@@ -38,11 +38,11 @@ you need to make a decision, including:
 Here's an example of a game object after the flop.
 
 ```javascript
-{ community: [ 'Kh', '7c', '2c' ],
+{ community: [ '2c', 'Qh', 'Jc' ],
   state: 'flop',
   hand: 1,
   betting: { call: 0, raise: 10, canRaise: true },
-  me: 
+  me:
    { name: 'Me',
      blind: 5,
      ante: 0,
@@ -50,10 +50,10 @@ Here's an example of a game object after the flop.
      state: 'active',
      chips: 990,
      actions: { 'pre-flop': [ { type: 'call', bet: 5 } ] },
-     cards: [ '6s', 'Qh' ],
+     cards: [ 'Qd', '8h' ],
      position: 0,
      brain: {} },
-  players: 
+  players:
    [ { name: 'Me',
        blind: 5,
        ante: 0,
@@ -68,15 +68,21 @@ Here's an example of a game object after the flop.
        state: 'active',
        chips: 990,
        actions: { 'pre-flop': [ { type: 'check' } ] } },
-     { name: 'RandBot #1',
+     { name: 'CallBot #2',
        blind: 0,
        ante: 0,
        wagered: 10,
        state: 'active',
        chips: 990,
-       actions: { 'pre-flop': [ { type: 'call', bet: 10 } ] } } ] }
+       actions: { 'pre-flop': [ { type: 'call', bet: 10 } ] } },
+     { name: 'FoldBot #1',
+       blind: 0,
+       ante: 0,
+       wagered: 0,
+       state: 'folded',
+       chips: 1000,
+       actions: { 'pre-flop': [ { type: 'fold' } ] } } ] }
 ```
-
 
 ## Betting
 
