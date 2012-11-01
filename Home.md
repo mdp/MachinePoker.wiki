@@ -71,7 +71,7 @@ Here's an example of a game object after the flop.
 
 ## Betting
 
-Your `play` function should simply return a integer of the amount to wish to bet. This bet is in ADDITION to the amount you've already wagered.
+Your `play` function should simply return a integer of the amount you wish to bet. This bet is in ADDITION to the amount you've already wagered.
 
 For example, lets say you've wagered $10 so far, and are presented with the following betting state.
 
@@ -103,7 +103,7 @@ to `false`
 
 ## Your brain
 
-Your program won't hold any state. Any variables you set will be lost after it's run. In order to let you save information between betting, we're giving you a brain. You brain can store up to 4k (4096) of data, and will be handed back to you with every betting round.
+Your program won't hold any state. Any variables you set will be lost after it's run. In order to let you save information between bets, we're giving you a brain. You brain can store up to 4k (4096) of data, and will be available to you in every call of your function.
 
 You can find your brain under `me.brain` on the game object. Any property you create on the brain will automatically be saved.
 
@@ -133,16 +133,23 @@ This allows you to evaluate your competitors actions and win data for future use
 
 [[Here's and example of a completed game object|examples/CompletedGameObject]]
 
+## Debugging
+
+Even though your being run in a sandbox, we've added the ability to log data
+out to the terminal directly from your bot using `console.log`
+
+    console.log(game.me);
+
 ## Limitations
 
 ### Timeouts
 
-You bot must respond in 2000ms when the 'play' function is called. Otherwise it will be stopped and a bet of 0 will be entered.
+You bot must respond in 1000ms (1 second) when the 'play' function is called. Otherwise it will be stopped and a bet of 0 will be entered.
 
 More data about the contest hardware is forthcoming.
 
 ### Size Limits
-Bots are limited to a size of 16k (16384) or less. You can certainly use a javascript packer to help meet this requirement. It will be measured including the CommonJS wrapper.
+Bots are limited to a size of 16k (16384) or less. You can certainly use a javascript packer to help meet this requirement.
 
 On unix based systems you can find your bots byte size using
 
