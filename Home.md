@@ -35,7 +35,7 @@ you need to make a decision, including:
 - your own information (including your cards)
 - betting options available
 
-Here's an example of a game object after the flop.
+Here's an example of a game object at the start of betting after the flop.
 
 ```javascript
 { community: [ '2c', 'Qh', 'Jc' ],
