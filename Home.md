@@ -42,7 +42,7 @@ Here's an example of a game object at the start of betting after the flop.
   state: 'flop',
   hand: 1,
   betting: { call: 0, raise: 10, canRaise: true },
-  me:
+  self:
    { name: 'Me',
      blind: 5,
      ante: 0,
@@ -95,7 +95,7 @@ For example, lets say you've wagered $10 so far, and are presented with the foll
   state: 'flop',
   hand: 1,
   betting: { call: 10, raise: 20, canRaise: true },
-  me:
+  self:
    { name: 'Me',
      blind: 5,
      ante: 0,
@@ -120,18 +120,18 @@ to `false`
 
 Your program won't hold any state. Any variables you set will be lost after it's run. In order to let you save information between bets, we're giving you a brain. You brain can store up to 4k (4096) of data, and will be available to you in every call of your function.
 
-You can find your brain under `me.brain` on the game object. Any property you create on the brain will automatically be saved.
+You can find your brain under `self.brain` on the game object. Any property you create on the brain will automatically be saved.
 
 Example brain usage:
 
 ```javascript
 exports.play = function(game) {
-  if(!game.me.totalBets){game.me.totalBets = 0}
+  if(!game.self.brain.totalBets){game.self.brain.totalBets = 0} //initialize
   if(game.state !== "complete") {
     var bet = game.betting.call;
     // This would be a total of every bet made
     // throughout all the hands played
-    game.me.brain.totalBets += bet;
+    game.self.brain.totalBets += bet;
     return bet;
   }
 };
@@ -153,7 +153,7 @@ This allows you to evaluate your competitors actions and win data for future use
 Even though your being run in a sandbox, I've added the ability to log data
 out to the terminal directly from your bot using `console.log`
 
-    console.log(game.me);
+    console.log(game.self);
 
 ## Limitations
 
