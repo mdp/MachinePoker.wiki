@@ -8,6 +8,7 @@ Example: At it's simplest, a bot should return an integer as your bet. Bets are 
 getting added to the pot. You can think about it as throwing new chips into the pot.
 
 ```javascript
+exports.name = "Fold'em Steve";
 // I just check/fold
 exports.play = function(game) {
   if(game.state !== "complete") {
@@ -18,6 +19,7 @@ exports.play = function(game) {
 
 ```javascript
 // I just call everything!
+exports.name = "Call'em Paul";
 exports.play = function(game) {
   if(game.state !== "complete") {
     return game.betting.call;
