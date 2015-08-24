@@ -152,7 +152,7 @@ This allows you to evaluate your competitors actions and win data for future use
 
 ## Debugging
 
-Even though your being run in a sandbox, I've added the ability to log data
+Even though you're being run in a sandbox, I've added the ability to log data
 out to the terminal directly from your bot using `console.log`
 
     console.log(game.self);
